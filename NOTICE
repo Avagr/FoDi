@@ -1,0 +1,39 @@
+FoDi
+
+This code derives from Molmo2 by the Allen Institute for Artificial Intelligence (Ai2),
+https://github.com/allenai/molmo2, licensed under the Apache License, Version 2.0 (see
+LICENSE). The Molmo2 code was cut down to the image fine-tuning and evaluation paths and
+modified; the block-diffusion training and decoding, the label stores and the Transformers
+model were added.
+
+Third-party code and protocols that the source files credit, with the files that hold them.
+Each is under the license of its own repository.
+
+- OLMo-core, https://github.com/allenai/OLMo-core
+    fodi/io.py, fodi/train/checkpointer.py, fodi/train/distributed_checkpointing.py,
+    fodi/train/remote_filesystem.py (which also modifies PyTorch's
+    `FileSystemReader.read_data`)
+- MosaicML examples, https://github.com/mosaicml/examples, and minGPT,
+  https://github.com/karpathy/minGPT
+    fodi/nn/llm.py
+- AllenNLP (beam search), https://github.com/allenai/allennlp
+    fodi/nn/beam_search.py
+- MAE (`util/pos_embed.py`), https://github.com/facebookresearch/mae
+    fodi/nn/image_vit.py (resizing of the position embedding)
+- torchtitan (`torchtitan/utils.py`), https://github.com/pytorch/torchtitan
+    fodi/torch_util.py (`clip_grad_norm`)
+- Rich (`rich/logging.py`), https://github.com/Textualize/rich
+    fodi/util.py (`RichHandler`)
+- pix2struct (`pix2struct/metrics.py`), https://github.com/google-research/pix2struct
+    fodi/eval/vqa.py (`relaxed_correctness`)
+- MMMU (`eval/main_parse_and_eval.py` and its parsing utilities),
+  https://github.com/MMMU-Benchmark/MMMU
+    fodi/eval/vqa.py (`mmmu_score`), fodi/eval/mmmu_eval_utils.py
+- CharXiv (`src/constants.py`: question templates and grading prompts),
+  https://github.com/princeton-nlp/CharXiv
+    fodi/data/dataset_builders/charxiv.py, fodi/eval/charxiv_utils.py
+- CaptionQA (`qa.py`: the question-answering protocol), https://github.com/bronyayang/CaptionQA
+    fodi/eval/captionqa_utils.py
+- CAPability (`evaluation/prompt.py`, `eval.py`: the judge protocol),
+  https://github.com/ali-vilab/CAPability
+    fodi/eval/capability_utils.py
